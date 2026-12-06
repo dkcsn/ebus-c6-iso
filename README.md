@@ -39,6 +39,19 @@ It is a new design, made because popular adapters such as the Shield C6 are disc
 
 Full circuit description, calculations, power budget and BOM: **[docs/design.md](docs/design.md)**.
 
+## Schematic
+
+[![Schematic](docs/images/schematic.png)](kicad/ebus-c6-iso-wired.pdf)
+
+Click the image for the full-resolution PDF.
+
+| File | Contents |
+|---|---|
+| [`kicad/ebus-c6-iso-wired.pdf`](kicad/ebus-c6-iso-wired.pdf) | Schematic with wires between all parts (easiest to read) |
+| [`kicad/ebus-c6-iso.pdf`](kicad/ebus-c6-iso.pdf) | Project schematic, connections made with net labels |
+| [`kicad/ebus-c6-iso.kicad_sch`](kicad/ebus-c6-iso.kicad_sch) | KiCad source (open `kicad/ebus-c6-iso.kicad_pro`) |
+| [`kicad/ebus-c6-iso-pcb.pdf`](kicad/ebus-c6-iso-pcb.pdf) | PCB layers, one page per layer |
+
 ## Repository layout
 
 | Path | Contents |

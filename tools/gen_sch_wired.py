@@ -374,7 +374,7 @@ for q in ncs:
     items.append([Sym('no_connect'), [Sym('at'), q[0], q[1]], [Sym('uuid'), uid()]])
 for t, x, y in [('USB-SIDE (GND)', 25.4, 40.64), ('ISOLATION BARRIER (U4)', 196.85, 40.64),
                 ('EBUS-SIDE (GND_ISO = BUS-)', 246.38, 40.64),
-                ('eBUS-C6-ISO v0.2 - wired version, same netlist as ebus-c6-iso.kicad_sch', 25.4, 279.4)]:
+                ('eBUS-C6-ISO v0.3 - github.com/dkcsn/ebus-c6-iso', 25.4, 279.4)]:
     items.append([Sym('text'), t, [Sym('exclude_from_sim'), Sym('no')], [Sym('at'), x, y, 0],
                   [Sym('effects'), [Sym('font'), [Sym('size'), 2.54, 2.54]], [Sym('justify'), Sym('left')]],
                   [Sym('uuid'), uid()]])
@@ -387,8 +387,9 @@ for lib_id in sorted(used_libs):
     libsyms.append([Sym('symbol'), lib_id] + s[2:])
 doc = [Sym('kicad_sch'), [Sym('version'), 20250114], [Sym('generator'), 'eeschema'],
        [Sym('generator_version'), '9.0'], [Sym('uuid'), ROOT], [Sym('paper'), 'A3'],
-       [Sym('title_block'), [Sym('title'), 'eBUS-C6-ISO - isolated eBUS adapter, ESP32-C6 (wired)'],
-        [Sym('date'), '2026-12-06'], [Sym('rev'), '0.2']],
+       [Sym('title_block'), [Sym('title'), 'eBUS-C6-ISO - isolated eBUS adapter, ESP32-C6'],
+        [Sym('date'), '2026-12-06'], [Sym('rev'), '0.3'], [Sym('company'), 'Christian Søgaard'],
+        [Sym('comment'), 1, 'github.com/dkcsn/ebus-c6-iso - MIT License']],
        [Sym('lib_symbols')] + libsyms] + items + \
       [[Sym('sheet_instances'), [Sym('path'), '/', [Sym('page'), '1']]], [Sym('embedded_fonts'), Sym('no')]]
 open(OUT, 'w').write(dump(doc) + '\n')

@@ -7,7 +7,9 @@
   (title_block
     (title "eBUS-C6-ISO - isolated eBUS adapter, ESP32-C6")
     (date "2026-12-06")
-    (rev "0.1"))
+    (rev "0.3")
+    (company "Christian Søgaard")
+    (comment 1 "github.com/dkcsn/ebus-c6-iso - MIT License"))
   (lib_symbols
     (symbol
       "Comparator:LMV393"

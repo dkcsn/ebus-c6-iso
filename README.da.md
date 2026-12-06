@@ -33,6 +33,19 @@ Designet er nyt og lavet, fordi populære adaptere som Shield C6 er udgået. Hel
 
 Fuld kredsløbsbeskrivelse, beregninger, strømbudget og stykliste: **[docs/design.da.md](docs/design.da.md)**.
 
+## Diagram
+
+[![Diagram](docs/images/schematic.png)](kicad/ebus-c6-iso-wired.pdf)
+
+Klik på billedet for at se PDF'en i fuld opløsning.
+
+| Fil | Indhold |
+|---|---|
+| [`kicad/ebus-c6-iso-wired.pdf`](kicad/ebus-c6-iso-wired.pdf) | Diagram med tegnede ledninger mellem alle dele (nemmest at læse) |
+| [`kicad/ebus-c6-iso.pdf`](kicad/ebus-c6-iso.pdf) | Projektdiagrammet, forbundet med net-labels |
+| [`kicad/ebus-c6-iso.kicad_sch`](kicad/ebus-c6-iso.kicad_sch) | KiCad-kilde (åbn `kicad/ebus-c6-iso.kicad_pro`) |
+| [`kicad/ebus-c6-iso-pcb.pdf`](kicad/ebus-c6-iso-pcb.pdf) | Printets lag, én side pr. lag |
+
 ## Indhold
 
 | Sti | Indhold |
