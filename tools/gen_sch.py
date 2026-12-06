@@ -75,8 +75,19 @@ part('SW2', 'Switch:SW_Push', 'RESET', FP['SW'], 50.8, 160.02, {'1': 'EN', '2': 
 R('R13', '10k', '+3V3', 'BOOT', 25.4, 160.02)
 part('SW1', 'Switch:SW_Push', 'BOOT', FP['SW'], 50.8, 180.34, {'1': 'BOOT', '2': 'GND'})
 R('R14', '10k', 'EBUS_TX', 'GND', 25.4, 185.42)   # pull-down: TX idles LOW (inverted UART)
-R('R15', '1k', 'LED', 'LED_A', 152.4, 160.02)
-part('D11', 'Device:LED', 'Status', FP['LED'], 152.4, 177.8, {'2': 'LED_A', '1': 'GND'})
+# --- status LEDs (v0.4) ------------------------------------------------------------
+# RGB status: GPIO18 -> 74AHCT1G125 (3.3 V in, 5 V out) -> WS2812B-2020 on VBUS
+part('U5', '74xGxx:74AHCT1G125', '74AHCT1G125', 'Package_TO_SOT_SMD:SOT-23-5', 127.0, 215.9,
+     {'1': 'GND', '2': 'LED', '3': 'GND', '4': 'LED_DIN', '5': 'VBUS'})
+C('C14', '100n', 'VBUS', 'GND', 106.68, 215.9)
+part('D11', 'LED:WS2812B-2020', 'WS2812B-2020', 'LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm', 157.48, 215.9,
+     {'1': None, '2': 'GND', '3': 'LED_DIN', '4': 'VBUS'})
+C('C15', '100n', 'VBUS', 'GND', 175.26, 215.9)
+# bus activity, no firmware needed: RX LED lights while EBUS_RX is low, TX LED while EBUS_TX is high
+part('D12', 'Device:LED', 'RX green', FP['LED'], 195.58, 228.6, {'2': '+3V3', '1': 'RX_LED'})
+R('R15', '1k', 'EBUS_RX', 'RX_LED', 195.58, 208.28)
+R('R18', '1k', 'EBUS_TX', 'TX_LED', 213.36, 208.28)
+part('D13', 'Device:LED', 'TX orange', FP['LED'], 213.36, 228.6, {'2': 'TX_LED', '1': 'GND'})
 
 # --- ADuM5211 isolator --------------------------------------------------------------
 part('U4', 'Isolator:ADuM5211', 'ADuM5211ARSZ', 'Package_SO:SSOP-20_5.3x7.2mm_P0.65mm', 210.82, 101.6, {
@@ -255,7 +266,7 @@ for lib_id in sorted(used):
 doc = [Sym('kicad_sch'), [Sym('version'), 20250114], [Sym('generator'), 'eeschema'],
        [Sym('generator_version'), '9.0'], [Sym('uuid'), ROOT], [Sym('paper'), 'A3'],
        [Sym('title_block'), [Sym('title'), 'eBUS-C6-ISO - isolated eBUS adapter, ESP32-C6'],
-        [Sym('date'), '2026-12-06'], [Sym('rev'), '0.3'], [Sym('company'), 'Christian Søgaard'],
+        [Sym('date'), '2026-12-06'], [Sym('rev'), '0.4'], [Sym('company'), 'Christian Søgaard'],
         [Sym('comment'), 1, 'github.com/dkcsn/ebus-c6-iso - MIT License']],
        [Sym('lib_symbols')] + libsyms] + items + \
       [[Sym('sheet_instances'), [Sym('path'), '/', [Sym('page'), '1']]], [Sym('embedded_fonts'), Sym('no')]]

@@ -42,8 +42,14 @@ PLACE = {
     ('R13', 1): (170.18, 154.94, 0, False),
     ('SW1', 1): (180.34, 166.37, 270, False),
     ('R14', 1): (162.56, 142.24, 0, False),
-    ('R15', 1): (114.3, 139.7, 270, False),
-    ('D11', 1): (102.87, 139.7, 0, False),
+    ('U5', 1): (127.0, 220.98, 0, False),
+    ('C14', 1): (104.14, 220.98, 0, False),
+    ('D11', 1): (157.48, 220.98, 0, False),
+    ('C15', 1): (175.26, 220.98, 0, False),
+    ('R15', 1): (185.42, 210.82, 0, False),
+    ('D12', 1): (185.42, 233.68, 270, False),
+    ('R18', 1): (200.66, 210.82, 0, False),
+    ('D13', 1): (200.66, 233.68, 90, False),
     ('U4', 1): (215.9, 129.54, 0, False),
     ('C13', 1): (193.04, 81.28, 0, False),
     ('C6', 1): (200.66, 81.28, 0, False),
@@ -134,6 +140,7 @@ BLOCK = set()              # cells nobody may route through
 OWNER = {}                 # cell -> net name that owns it (pin ends, stubs)
 PINLINE = {}               # cell -> net (pin body cells; only crossing forbidden)
 pin_targets = {}           # net -> list of pin-end cells
+PEND = []                  # (pin-end cell, outward direction)
 power_items = []           # (net, x, y, outdir)
 ncs = []
 placed = []
@@ -175,9 +182,16 @@ for (ref, unit), (lib, val, fp, pins) in parts.items():
             power_items.append((net, e, out, STUB.get((ref, num), 2.54), ref))
         else:
             OWNER[ec] = net
+            PEND.append((ec, out))
             pin_targets.setdefault(net, [])
             if ec not in pin_targets[net]:
                 pin_targets[net].append(ec)
+
+# keep the cells just outside every pin end free (symbol graphics such as LED arrows can reach past a pin end)
+for ec, out in PEND:
+    dv = DIRV[out]
+    for k in (1, 2):
+        BLOCK.discard((ec[0] + dv[0] * k, ec[1] + dv[1] * k))
 
 # power symbols: stub + symbol, all cells blocked
 wires = []
@@ -374,7 +388,7 @@ for q in ncs:
     items.append([Sym('no_connect'), [Sym('at'), q[0], q[1]], [Sym('uuid'), uid()]])
 for t, x, y in [('USB-SIDE (GND)', 25.4, 40.64), ('ISOLATION BARRIER (U4)', 196.85, 40.64),
                 ('EBUS-SIDE (GND_ISO = BUS-)', 246.38, 40.64),
-                ('eBUS-C6-ISO v0.3 - github.com/dkcsn/ebus-c6-iso', 25.4, 279.4)]:
+                ('eBUS-C6-ISO v0.4 - github.com/dkcsn/ebus-c6-iso', 25.4, 279.4)]:
     items.append([Sym('text'), t, [Sym('exclude_from_sim'), Sym('no')], [Sym('at'), x, y, 0],
                   [Sym('effects'), [Sym('font'), [Sym('size'), 2.54, 2.54]], [Sym('justify'), Sym('left')]],
                   [Sym('uuid'), uid()]])
@@ -388,7 +402,7 @@ for lib_id in sorted(used_libs):
 doc = [Sym('kicad_sch'), [Sym('version'), 20250114], [Sym('generator'), 'eeschema'],
        [Sym('generator_version'), '9.0'], [Sym('uuid'), ROOT], [Sym('paper'), 'A3'],
        [Sym('title_block'), [Sym('title'), 'eBUS-C6-ISO - isolated eBUS adapter, ESP32-C6'],
-        [Sym('date'), '2026-12-06'], [Sym('rev'), '0.3'], [Sym('company'), 'Christian Søgaard'],
+        [Sym('date'), '2026-12-06'], [Sym('rev'), '0.4'], [Sym('company'), 'Christian Søgaard'],
         [Sym('comment'), 1, 'github.com/dkcsn/ebus-c6-iso - MIT License']],
        [Sym('lib_symbols')] + libsyms] + items + \
       [[Sym('sheet_instances'), [Sym('path'), '/', [Sym('page'), '1']]], [Sym('embedded_fonts'), Sym('no')]]

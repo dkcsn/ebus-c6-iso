@@ -10,7 +10,7 @@ It is a new design, made because popular adapters such as the Shield C6 are disc
 
 *Dansk: [README.da.md](README.da.md)*
 
-> **Status: v0.3, untested.** The design passes KiCad ERC/DRC and was checked against the data sheets and the eBUS specification, but no board has been built yet. Build it at your own risk, and see the [test plan](docs/design.md#8-open-points--test-plan).
+> **Status: v0.4, untested.** The design passes KiCad ERC/DRC and was checked against the data sheets and the eBUS specification, but no board has been built yet. Build it at your own risk, and see the [test plan](docs/design.md#8-open-points--test-plan).
 
 ---
 
@@ -23,7 +23,8 @@ It is a new design, made because popular adapters such as the Shield C6 are disc
 - **Polarity-free** bus terminal (diode bridge) with **TVS surge protection**.
 - **Fail-safe TX**: if the ESP side resets or loses power, the isolator outputs go low and the bus is released. The adapter can never hold the bus down.
 - **Cheap to make**: 2-layer PCB, 76 × 34 mm, standard JLCPCB/PCBWay rules. All parts are common.
-- **3D-printable enclosure** with **magnets**, so it sticks to the boiler's steel casing.
+- **Status LEDs**: one **RGB LED** (WS2812B-2020) for WiFi/ebusd/bus status set by firmware, plus **RX and TX activity LEDs** driven directly by the bus signals. They work even without firmware.
+- **3D-printable enclosure** with **magnets**, so it sticks to the boiler's steel casing. It has light pipes for the three LEDs.
 
 ## How it works
 
@@ -38,6 +39,24 @@ It is a new design, made because popular adapters such as the Shield C6 are disc
 - **Power:** always from **USB-C (5 V, ≥ 0.5 A)**. The eBUS itself is only used as a signal.
 
 Full circuit description, calculations, power budget and BOM: **[docs/design.md](docs/design.md)**.
+
+## Status LEDs
+
+| LED | Driven by | Shows |
+|---|---|---|
+| **RGB** (D11, WS2812B-2020) | Firmware, GPIO18 → 74AHCT1G125 level shifter → LED on 5 V | WiFi, ebusd and bus state as colours (see below), dimmable |
+| **RX** green (D12) | Hardware: lights while EBUS_RX is low | **Steady** = no bus voltage, **flickering** = bus alive (the boiler sends SYN bytes all the time), **off** = bus held high |
+| **TX** orange (D13) | Hardware: lights while EBUS_TX is high | Flashes when the adapter transmits |
+
+| Colour (suggested) | Meaning |
+|---|---|
+| Blue, blinking | Booting / connecting to WiFi |
+| Blue, steady | WiFi OK, no ebusd client |
+| Green, steady | ebusd connected, bus OK |
+| Green, short flash | Telegram sent or received |
+| Yellow | No bus voltage or bus errors |
+| Red | Error (no WiFi after timeout, arbitration errors) |
+| Purple | OTA update running |
 
 ## Schematic
 
@@ -91,7 +110,7 @@ This repository contains **hardware only**. Suggested firmware:
 - **[esp-ebus-firmware](https://github.com/esp-ebus/esp-ebus-firmware)** (GPL-3.0). It needs a small port to the ESP32-C6:
   - UART1 **RX = GPIO21**, **TX = GPIO20**
   - **invert TX**: `uart_set_line_inverse(UART_NUM_1, UART_SIGNAL_TXD_INV)`
-  - status LED on **GPIO18** (active high)
+  - RGB status LED (WS2812B protocol) on **GPIO18**, for example ESP-IDF `led_strip` or ESPHome `esp32_rmt_led_strip`. RX/TX LEDs need no code
 - Then run **ebusd** on your server or Home Assistant add-on:
   ```bash
   ebusd -d ens:<adapter-ip>:9999 --scanconfig
@@ -100,7 +119,7 @@ This repository contains **hardware only**. Suggested firmware:
 
 ## Enclosure
 
-[`enclosure/`](enclosure/) contains a two-part case (≈ 81 × 44 × 24 mm) with four pockets for **Ø10 × 3 mm neodymium magnets**. It holds the PCB without mounting holes, has openings for USB-C and the eBUS wires, screwdriver holes for the terminal and pinholes for BOOT/RST. Print it in PETG or ASA. See [enclosure/README.md](enclosure/README.md).
+[`enclosure/`](enclosure/) contains a two-part case (≈ 81 × 44 × 24 mm) with four pockets for **Ø10 × 3 mm neodymium magnets**. It holds the PCB without mounting holes, has openings for USB-C and the eBUS wires, screwdriver holes for the terminal, pinholes for BOOT/RST and windows with printable light pipes for the RGB, RX and TX LEDs. Print it in PETG or ASA. See [enclosure/README.md](enclosure/README.md).
 
 ![Enclosure](docs/images/enclosure.png)
 

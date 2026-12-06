@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "ebus-c6-iso.kicad_sch")
-		(date "2026-12-06T11:36:44")
+		(date "2026-12-06T11:48:36")
 		(tool "Eeschema 10.0.3")
 		(sheet
 			(number "1")
@@ -11,7 +11,7 @@
 			(title_block
 				(title "eBUS-C6-ISO - isolated eBUS adapter, ESP32-C6")
 				(company "Christian Søgaard")
-				(rev "0.3")
+				(rev "0.4")
 				(date "2026-12-06")
 				(source "ebus-c6-iso.kicad_sch")
 				(comment
@@ -363,7 +363,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "448bbdbd-1dcc-5a98-aab2-1427e21df033")
+			(tstamps "a0e34551-254b-5f20-9033-716c080a38fe")
 			(units
 				(unit
 					(name "A")
@@ -417,7 +417,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "80124818-5c1f-506a-b5d0-108e8f44a7a5")
+			(tstamps "223974a5-7fb9-57a6-8666-bd8b209a190d")
 			(units
 				(unit
 					(name "A")
@@ -471,7 +471,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "23023d1d-7ac6-50a4-813b-5d9cfda5c30b")
+			(tstamps "ef4afb71-1291-5230-b962-296d590c93e6")
 			(units
 				(unit
 					(name "A")
@@ -525,7 +525,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "aa422bdc-ff63-54e3-a6be-6e3795260ffa")
+			(tstamps "fbc2c98a-2ce4-54f1-a42e-47ed38a4fb80")
 			(units
 				(unit
 					(name "A")
@@ -579,7 +579,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "be940b0d-d7b1-594d-9b83-25a946ec5b84")
+			(tstamps "6c0c8b95-d18b-5761-bc52-0084740101db")
 			(units
 				(unit
 					(name "A")
@@ -633,7 +633,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "4aa79a05-3b36-5e36-be02-8755e3087582")
+			(tstamps "dfa6df3f-af55-5496-9580-186931e28b50")
 			(units
 				(unit
 					(name "A")
@@ -687,7 +687,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0d27f839-eec1-5b84-b90b-08919655d8bd")
+			(tstamps "b44f0939-a2e5-5c70-92a0-ab695c36df62")
 			(units
 				(unit
 					(name "A")
@@ -741,7 +741,115 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "191b95a7-76f3-57b6-b2eb-19f283774fbe")
+			(tstamps "9c681c90-5104-5605-925e-6873c01f1de5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C14")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ebus-c6-iso.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8d0fd50c-2f1d-5ed5-87be-fef7aa858079")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C15")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ebus-c6-iso.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b239d5bb-772c-579c-b245-5b96e7c219f2")
 			(units
 				(unit
 					(name "A")
@@ -795,7 +903,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "55a54c98-fa60-5fa6-a256-397a8869fd49")
+			(tstamps "5a15beca-ed63-59e2-8166-d03b77b610bf")
 			(units
 				(unit
 					(name "A")
@@ -849,7 +957,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "cd680b42-df5a-5fb5-9acd-a58630d0cbe7")
+			(tstamps "f992ed48-747f-51b4-a4f6-cca571f27253")
 			(units
 				(unit
 					(name "A")
@@ -903,7 +1011,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "66a2305e-e2fa-557a-8ed9-3e4659cabdeb")
+			(tstamps "86e26c5c-7107-5081-baf4-582cedbba40e")
 			(units
 				(unit
 					(name "A")
@@ -957,7 +1065,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "48cd9428-6582-5dba-978a-9cac2c3d6eae")
+			(tstamps "83644675-f212-5eaa-a6de-816a3859b142")
 			(units
 				(unit
 					(name "A")
@@ -1011,7 +1119,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "af27fbfe-908e-59e0-81fb-39bfba77c475")
+			(tstamps "660ed44b-9514-59c9-8b13-762fbe41a9b7")
 			(units
 				(unit
 					(name "A")
@@ -1065,7 +1173,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e8fa7e51-ee82-54c4-b303-8618f9a8aced")
+			(tstamps "d194f84d-7e67-50c2-b49e-0eb5581fde12")
 			(units
 				(unit
 					(name "A")
@@ -1151,7 +1259,67 @@
 		)
 		(comp
 			(ref "D11")
-			(value "Status")
+			(value "WS2812B-2020")
+			(footprint "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm")
+			(fields
+				(field
+					(name "Footprint") "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "LED")
+				(part "WS2812B-2020")
+				(description "RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA")
+			)
+			(property
+				(name "Sheetname")
+				(value "")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ebus-c6-iso.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "RGB LED NeoPixel Nano addressable")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "LED*WS2812*-2020_PLCC4*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "af7cdcc2-7285-5fd5-bf9c-ab8cbe9848af")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D12")
+			(value "RX green")
 			(footprint "LED_SMD:LED_0603_1608Metric")
 			(fields
 				(field
@@ -1188,7 +1356,61 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1e2c405f-2807-5e41-b396-facb764b138d")
+			(tstamps "01985778-e139-5500-aed5-1212760768e9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D13")
+			(value "TX orange")
+			(footprint "LED_SMD:LED_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "LED_SMD:LED_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "LED")
+				(description "Light emitting diode")
+			)
+			(property
+				(name "Sheetname")
+				(value "")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ebus-c6-iso.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "LED diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "LED* LED_SMD:* LED_THT:*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "99e8cb45-4bc1-52c4-a2ee-3c75ffaebfd1")
 			(units
 				(unit
 					(name "A")
@@ -1296,7 +1518,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d8e76a64-a445-59c7-ad77-ff564290fa8d")
+			(tstamps "1a8e8f18-3886-5485-bef2-f404815b03d5")
 			(units
 				(unit
 					(name "A")
@@ -1449,7 +1671,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "dfa6df3f-af55-5496-9580-186931e28b50")
+			(tstamps "c0bf5d92-d4dc-5bde-9b65-60d6c1e8522c")
 			(units
 				(unit
 					(name "A")
@@ -1506,7 +1728,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0598e059-ff6a-5974-b6ad-f2b33a9e1356")
+			(tstamps "95c212f1-3801-5664-b937-a8637abad89f")
 			(units
 				(unit
 					(name "A")
@@ -1560,7 +1782,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3a6b0af5-a813-593e-919c-81dc37e1e368")
+			(tstamps "dfde63b9-ef70-59ee-b6f8-bf976ba2f91a")
 			(units
 				(unit
 					(name "A")
@@ -1614,7 +1836,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2e39ad91-d559-5c17-9793-3f2f4f501b78")
+			(tstamps "c12c8dd6-277e-5d2a-86cb-855a758d8b8b")
 			(units
 				(unit
 					(name "A")
@@ -1668,7 +1890,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3c0728de-7f0d-5c88-89f8-a848884b39cf")
+			(tstamps "eb36cae3-50db-53b4-943b-b46c3f5fdd43")
 			(units
 				(unit
 					(name "A")
@@ -1722,7 +1944,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "dfde63b9-ef70-59ee-b6f8-bf976ba2f91a")
+			(tstamps "88ea30cf-062d-5fd5-a653-ca74d6855157")
 			(units
 				(unit
 					(name "A")
@@ -1776,7 +1998,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6c0c8b95-d18b-5761-bc52-0084740101db")
+			(tstamps "0d27f839-eec1-5b84-b90b-08919655d8bd")
 			(units
 				(unit
 					(name "A")
@@ -1830,7 +2052,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c12c8dd6-277e-5d2a-86cb-855a758d8b8b")
+			(tstamps "52da02ec-6668-533e-9d97-54a1abb5be6e")
 			(units
 				(unit
 					(name "A")
@@ -1884,7 +2106,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "eb36cae3-50db-53b4-943b-b46c3f5fdd43")
+			(tstamps "bf14aa8b-1978-5be2-baaa-5d7e0b3ba3d3")
 			(units
 				(unit
 					(name "A")
@@ -2208,7 +2430,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "de476607-d9b8-5990-a487-cac81fc7b873")
+			(tstamps "f5acb757-eaf9-51c3-b860-51c0502ca33e")
 			(units
 				(unit
 					(name "A")
@@ -2262,7 +2484,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e257d2f6-fa8a-5bdd-af23-de879b8b7696")
+			(tstamps "5f710adb-e26a-5f41-a7ad-b0377012b077")
 			(units
 				(unit
 					(name "A")
@@ -2316,7 +2538,61 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "26423e96-45e7-5652-859d-8bbce301f3de")
+			(tstamps "6c4a3622-a0cc-5440-8c4e-effa1741379c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R18")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ebus-c6-iso.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "112d2f11-e833-50b3-9a04-7c22f117f066")
 			(units
 				(unit
 					(name "A")
@@ -2470,8 +2746,8 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f6b8d177-15b1-5b47-acff-f8934fdd112f" "d194f84d-7e67-50c2-b49e-0eb5581fde12"
-				"88ea30cf-062d-5fd5-a653-ca74d6855157"
+			(tstamps "fb387917-3b30-5735-8dbd-b89ea4796950" "76730931-9742-5c05-a35f-c0f5fa7414fc"
+				"396a1d62-8980-5536-94b8-b93a1cdc36d7"
 			)
 			(units
 				(unit
@@ -2818,7 +3094,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8d0fd50c-2f1d-5ed5-87be-fef7aa858079")
+			(tstamps "4e5877ea-6fe2-5ae6-b376-92443c9a8928")
 			(units
 				(unit
 					(name "A")
@@ -2888,6 +3164,69 @@
 			)
 		)
 		(comp
+			(ref "U5")
+			(value "74AHCT1G125")
+			(footprint "Package_TO_SOT_SMD:SOT-23-5")
+			(fields
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "74xGxx")
+				(part "74AHCT1G125")
+				(description "Single Buffer Gate Tri-State, Low-Voltage CMOS")
+			)
+			(property
+				(name "Sheetname")
+				(value "")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ebus-c6-iso.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "Single Gate Buff Tri-State LVC CMOS")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOT* SG-*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "de476607-d9b8-5990-a487-cac81fc7b873")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "Z1")
 			(value "8V2 1.5W")
 			(footprint "Diode_SMD:D_SMA")
@@ -2926,7 +3265,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "22eb2d2f-2805-562b-823b-b715a6998f01")
+			(tstamps "3c8c8d8c-0b8b-5875-8738-5c8bbff4a7dd")
 			(units
 				(unit
 					(name "A")
@@ -2945,6 +3284,56 @@
 	(groups)
 	(variants)
 	(libparts
+		(libpart
+			(lib "74xGxx")
+			(part "74AHCT1G125")
+			(description "Single Buffer Gate Tri-State, Low-Voltage CMOS")
+			(docs "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf")
+			(footprints
+				(fp "SOT*")
+				(fp "SG-*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "74AHCT1G125")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf")
+				(field
+					(name "Description") "Single Buffer Gate Tri-State, Low-Voltage CMOS")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "tri_state")
+				)
+				(pin
+					(num "5")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
 		(libpart
 			(lib "Comparator")
 			(part "LMV393")
@@ -3569,6 +3958,49 @@
 			)
 		)
 		(libpart
+			(lib "LED")
+			(part "WS2812B-2020")
+			(description "RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA")
+			(docs "https://cdn-shop.adafruit.com/product-files/4684/4684_WS2812B-2020_V1.3_EN.pdf")
+			(footprints
+				(fp "LED*WS2812*-2020_PLCC4*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "WS2812B-2020")
+				(field
+					(name "Footprint") "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm")
+				(field
+					(name "Datasheet") "https://cdn-shop.adafruit.com/product-files/4684/4684_WS2812B-2020_V1.3_EN.pdf")
+				(field
+					(name "Description") "RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "DOUT")
+					(type "output")
+				)
+				(pin
+					(num "2")
+					(name "VSS")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "DIN")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "VDD")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
 			(lib "Power_Protection")
 			(part "USBLC6-2SC6")
 			(description "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6")
@@ -4023,6 +4455,10 @@
 	)
 	(libraries
 		(library
+			(logical "74xGxx")
+			(uri "${KICAD10_SYMBOL_DIR}/74xGxx.kicad_sym")
+		)
+		(library
 			(logical "Comparator")
 			(uri "${KICAD10_SYMBOL_DIR}/Comparator.kicad_sym")
 		)
@@ -4041,6 +4477,10 @@
 		(library
 			(logical "Isolator")
 			(uri "${KICAD10_SYMBOL_DIR}/Isolator.kicad_sym")
+		)
+		(library
+			(logical "LED")
+			(uri "${KICAD10_SYMBOL_DIR}/LED.kicad_sym")
 		)
 		(library
 			(logical "Power_Protection")
@@ -4086,6 +4526,12 @@
 			(node
 				(ref "C4")
 				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D12")
+				(pin "2")
+				(pinfunction "A_2")
 				(pintype "passive")
 			)
 			(node
@@ -4326,6 +4772,11 @@
 			(name "/EBUS_RX")
 			(class "Default")
 			(node
+				(ref "R15")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U2")
 				(pin "27")
 				(pinfunction "IO21_27")
@@ -4344,6 +4795,11 @@
 			(class "Default")
 			(node
 				(ref "R14")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R18")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -4402,6 +4858,16 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C14")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C15")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "C2")
 				(pin "2")
 				(pintype "passive")
@@ -4439,6 +4905,12 @@
 			)
 			(node
 				(ref "D11")
+				(pin "2")
+				(pinfunction "VSS_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "D13")
 				(pin "1")
 				(pinfunction "K_1")
 				(pintype "passive")
@@ -4668,6 +5140,17 @@
 				(pinfunction "PDIS_8")
 				(pintype "input")
 			)
+			(node
+				(ref "U5")
+				(pin "1")
+				(pintype "input")
+			)
+			(node
+				(ref "U5")
+				(pin "3")
+				(pinfunction "GND_3")
+				(pintype "power_in")
+			)
 		)
 		(net
 			(code "13")
@@ -4778,31 +5261,31 @@
 			(name "/LED")
 			(class "Default")
 			(node
-				(ref "R15")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
 				(ref "U2")
 				(pin "24")
 				(pinfunction "IO18_24")
 				(pintype "bidirectional")
 			)
+			(node
+				(ref "U5")
+				(pin "2")
+				(pintype "input")
+			)
 		)
 		(net
 			(code "15")
-			(name "/LED_A")
+			(name "/LED_DIN")
 			(class "Default")
 			(node
 				(ref "D11")
-				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
+				(pin "3")
+				(pinfunction "DIN_3")
+				(pintype "input")
 			)
 			(node
-				(ref "R15")
-				(pin "2")
-				(pintype "passive")
+				(ref "U5")
+				(pin "4")
+				(pintype "tri_state")
 			)
 		)
 		(net
@@ -4913,6 +5396,22 @@
 		)
 		(net
 			(code "20")
+			(name "/RX_LED")
+			(class "Default")
+			(node
+				(ref "D12")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R15")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "21")
 			(name "/TX_ISO")
 			(class "Default")
 			(node
@@ -4929,7 +5428,23 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "22")
+			(name "/TX_LED")
+			(class "Default")
+			(node
+				(ref "D13")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R18")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "23")
 			(name "/USB_DM")
 			(class "Default")
 			(node
@@ -4964,7 +5479,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "24")
 			(name "/USB_DP")
 			(class "Default")
 			(node
@@ -4999,11 +5514,21 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "25")
 			(name "/VBUS")
 			(class "Default")
 			(node
 				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C14")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C15")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -5024,6 +5549,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "D11")
+				(pin "4")
+				(pinfunction "VDD_4")
+				(pintype "power_in")
+			)
+			(node
 				(ref "F1")
 				(pin "2")
 				(pintype "passive")
@@ -5040,9 +5571,15 @@
 				(pinfunction "V_{DDP}_9")
 				(pintype "power_in")
 			)
+			(node
+				(ref "U5")
+				(pin "5")
+				(pinfunction "VCC_5")
+				(pintype "power_in")
+			)
 		)
 		(net
-			(code "24")
+			(code "26")
 			(name "/VBUS_IN")
 			(class "Default")
 			(node
@@ -5076,7 +5613,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "27")
 			(name "/VREF")
 			(class "Default")
 			(node
@@ -5108,7 +5645,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "28")
 			(name "/VSEL")
 			(class "Default")
 			(node
@@ -5129,7 +5666,18 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "29")
+			(name "unconnected-(D11-DOUT-Pad1)")
+			(class "Default")
+			(node
+				(ref "D11")
+				(pin "1")
+				(pinfunction "DOUT_1")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "30")
 			(name "unconnected-(J2-SBU1-PadA8)")
 			(class "Default")
 			(node
@@ -5140,7 +5688,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "31")
 			(name "unconnected-(J2-SBU2-PadB8)")
 			(class "Default")
 			(node
@@ -5151,7 +5699,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "32")
 			(name "unconnected-(U2-IO0-Pad12)")
 			(class "Default")
 			(node
@@ -5162,7 +5710,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "33")
 			(name "unconnected-(U2-IO1-Pad13)")
 			(class "Default")
 			(node
@@ -5173,7 +5721,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "34")
 			(name "unconnected-(U2-IO2-Pad5)")
 			(class "Default")
 			(node
@@ -5184,7 +5732,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "35")
 			(name "unconnected-(U2-IO3-Pad6)")
 			(class "Default")
 			(node
@@ -5195,7 +5743,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "36")
 			(name "unconnected-(U2-IO4-Pad9)")
 			(class "Default")
 			(node
@@ -5206,7 +5754,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "37")
 			(name "unconnected-(U2-IO5-Pad10)")
 			(class "Default")
 			(node
@@ -5217,7 +5765,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "38")
 			(name "unconnected-(U2-IO6-Pad15)")
 			(class "Default")
 			(node
@@ -5228,7 +5776,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "39")
 			(name "unconnected-(U2-IO7-Pad16)")
 			(class "Default")
 			(node
@@ -5239,7 +5787,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "40")
 			(name "unconnected-(U2-IO8-Pad22)")
 			(class "Default")
 			(node
@@ -5250,7 +5798,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "41")
 			(name "unconnected-(U2-IO14-Pad19)")
 			(class "Default")
 			(node
@@ -5261,7 +5809,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "42")
 			(name "unconnected-(U2-IO15-Pad20)")
 			(class "Default")
 			(node
@@ -5272,7 +5820,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "43")
 			(name "unconnected-(U2-IO19-Pad25)")
 			(class "Default")
 			(node
@@ -5283,7 +5831,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "44")
 			(name "unconnected-(U2-IO22-Pad28)")
 			(class "Default")
 			(node
@@ -5294,7 +5842,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "45")
 			(name "unconnected-(U2-IO23-Pad29)")
 			(class "Default")
 			(node
@@ -5305,7 +5853,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "46")
 			(name "unconnected-(U2-NC-Pad4)")
 			(class "Default")
 			(node
@@ -5316,7 +5864,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "47")
 			(name "unconnected-(U2-NC-Pad7)")
 			(class "Default")
 			(node
@@ -5327,7 +5875,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "48")
 			(name "unconnected-(U2-NC-Pad21)")
 			(class "Default")
 			(node
@@ -5338,7 +5886,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "49")
 			(name "unconnected-(U2-NC-Pad32)")
 			(class "Default")
 			(node
@@ -5349,7 +5897,7 @@
 			)
 		)
 		(net
-			(code "47")
+			(code "50")
 			(name "unconnected-(U2-NC-Pad33)")
 			(class "Default")
 			(node
@@ -5360,7 +5908,7 @@
 			)
 		)
 		(net
-			(code "48")
+			(code "51")
 			(name "unconnected-(U2-NC-Pad34)")
 			(class "Default")
 			(node
@@ -5371,7 +5919,7 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "52")
 			(name "unconnected-(U2-NC-Pad35)")
 			(class "Default")
 			(node
@@ -5382,7 +5930,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "53")
 			(name "unconnected-(U2-RXD0-Pad30)")
 			(class "Default")
 			(node
@@ -5393,7 +5941,7 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "54")
 			(name "unconnected-(U2-TXD0-Pad31)")
 			(class "Default")
 			(node
@@ -5404,7 +5952,7 @@
 			)
 		)
 		(net
-			(code "52")
+			(code "55")
 			(name "unconnected-(U4-NC-Pad7)")
 			(class "Default")
 			(node
@@ -5415,7 +5963,7 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "56")
 			(name "unconnected-(U4-NC-Pad14)")
 			(class "Default")
 			(node

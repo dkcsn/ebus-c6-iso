@@ -1,6 +1,6 @@
 # eBUS-C6-ISO – isoleret eBUS-adapter med ESP32-C6
 
-Status: **v0.3 (2026-12)**, 2-lags print. Tjekket mod databladene (ADuM5211 Rev. B, ESP32-C6-MINI-1 v1.5, eBUS-spec V1.3.1). KiCad: ERC og DRC giver 0 fejl. Intet er bygget eller testet.
+Status: **v0.4 (2026-12)**, 2-lags print. Tjekket mod databladene (ADuM5211 Rev. B, ESP32-C6-MINI-1 v1.5, eBUS-spec V1.3.1). KiCad: ERC og DRC giver 0 fejl. Intet er bygget eller testet.
 
 *English version: [design.md](design.md)*
 
@@ -51,7 +51,7 @@ AMS1117 er valgt, fordi den sidder på det scannede print. En LDO med lavere dro
 | eBUS TX (UART1 TX) | **GPIO20** (pad 26) | Til ADuM5211 VIB (pin 4). **UART TX inverteres i firmwaren**, så hvile = lav. **10 kΩ pull-down (R14)** holder den lav under boot |
 | BOOT-knap | GPIO9 | Til GND, strapping-ben |
 | RESET | EN | 10 kΩ til 3V3 + 1 µF til GND + knap til GND |
-| Status-LED | GPIO18 | LED + 1 kΩ (valgfri) |
+| RGB-status-LED | GPIO18 | Via 74AHCT1G125 til en WS2812B-2020 (se 3.7) |
 
 Undgå strapping-benene GPIO4, 5, 8, 9 og 15 og UART0-benene GPIO16/17 til eBUS. Boot-loggen på UART0 må ikke ende på bussen. ✅ Tjekket: GPIO20/21 er frie ben (pad 26/27, på modulets højre side mod isolatoren, så sporene bliver korte), GPIO18 er fri (pad 24), og GPIO10/11 findes ikke på modulet. Strømforsyningen skal kunne levere ≥ 0,5 A (382 mA top ved TX).
 
@@ -126,6 +126,19 @@ Z1 8,2 V / 1,5 W (1SMA5923B): katode → BUS+
 - Strømmen begrænses af bus-forsyningen (spec: 50–100 mA kortslutningsstrøm). Z1 afsætter maks. 8,2 V × 100 mA ≈ 0,82 W i en bit, gennemsnittet er langt lavere. 1,5 W SMA giver margin.
 - RX ser sit eget ekko, og det kræver eBUS-arbitreringen.
 
+### 3.7 Status-LED'er (USB-siden)
+
+```
+GPIO18 ── U5 74AHCT1G125 (VCC = VBUS, OE = GND) ── D11 WS2812B-2020 DIN      VDD = VBUS, 100 nF (C14, C15)
++3V3 ── D12 grøn LED ── R15 1k ── EBUS_RX          (lyser når RX er lav)
+EBUS_TX ── R18 1k ── D13 orange LED ── GND          (lyser når TX er høj = sender)
+```
+
+- WS2812B kræver data-HIGH på 0,7 × VDD (3,5 V ved 5 V), og det når ESP'ens 3,3 V ikke sikkert. 74AHCT1G125 kører på 5 V med TTL-indgange (VIH 2,0 V), så den løfter 3,3 V rent til 5 V.
+- RGB-strøm: ca. 1 mA i hvile og op til ca. 36 mA ved fuld hvid. Dæmp til 5–10 % i firmwaren.
+- RX/TX-LED'erne belaster isolatorudgangen og ESP-benet med ca. 1,3 mA. Det er langt under, hvad de kan levere, og det ændrer intet på bussiden eller Class 0-belastningen.
+- RX-LED: **konstant** = ingen busspænding (ikke tilsluttet eller kortsluttet), **flimrer** = bussen lever, **slukket** = bussen holdes høj uden SYN (usædvanligt).
+
 ## 4. Strømbudget
 
 | Side | Forbruger | Strøm |
@@ -139,6 +152,7 @@ Z1 8,2 V / 1,5 W (1SMA5923B): katode → BUS+
 | Fra eBUS | Deler + lækstrøm | **≈ 0,1 mA, I_Δ ≈ 0,05 mA (Class 0)** |
 | USB 5 V | ESP32-C6 (gennemsnit / top) | ~80 / 382 mA |
 | | ADuM5211 VDDP (tomgang 3,2 mA + last ved ~24 % virkningsgrad) | ~15 mA |
+| | RGB-LED (dæmpet / fuld hvid) + RX/TX-LED'er | ~3 / 40 mA |
 | | **Anbefalet lader** | **≥ 2,5 W (5 V/0,5 A)** |
 
 ## 5. Stykliste (BOM, første version)
@@ -159,14 +173,18 @@ Z1 8,2 V / 1,5 W (1SMA5923B): katode → BUS+
 | 1 | USB-C receptacle 16-pin | SMD | J2 |
 | 1 | Skrueklemme 2-polet 5,08 mm | THT | J1 |
 | 2 | Tactile switch (BOOT, RESET) | SMD | SW1, SW2 |
-| — | R: 220k, 22k, 18k, 16,9k (1 %), 10k ×7, 2,2k, 1k, 1M, 5,1k ×2 | 0603 | |
-| — | C: 470 pF, 100 nF ×6, 1 µF, 10 µF ×4, 22 µF | 0603/0805 | |
+| 1 | WS2812B-2020 RGB-LED | 2 × 2 mm | D11 |
+| 1 | 74AHCT1G125 | SOT-23-5 | U5 |
+| 1 | LED 0603 grøn (RX) | 0603 | D12 |
+| 1 | LED 0603 orange (TX) | 0603 | D13 |
+| — | R: 220k, 22k, 18k, 16,9k (1 %), 10k ×7, 2,2k, 1k ×2, 1M, 5,1k ×2 | 0603 | |
+| — | C: 470 pF, 100 nF ×8, 1 µF, 10 µF ×4, 22 µF | 0603/0805 | |
 
 Den fulde, maskingenererede stykliste ligger i `kicad/ebus-c6-iso-bom.csv`.
 
-## 6. Print og layout (v0.3, routet)
+## 6. Print og layout
 
-- **76 × 34 mm, 2 lag (v0.3)**: signaler på begge lag og GND- og GND_ISO-pour på top og bund. +3V3 og +3V3_ISO er routet som bredere spor. Spor 0,2 mm (0,3–0,5 mm på forsyning og bussiden), vias 0,5/0,25 mm, clearance 0,15 mm. Det er JLCPCB/PCBWay's standardregler og billigste klasse.
+- **76 × 34 mm, 2 lag**: signaler på begge lag og GND- og GND_ISO-pour på top og bund. +3V3 og +3V3_ISO er routet som bredere spor. Spor 0,2 mm (0,3–0,5 mm på forsyning og bussiden), vias 0,5/0,25 mm, clearance 0,15 mm. Det er JLCPCB/PCBWay's standardregler og billigste klasse.
 - **Isolationsspalte 4,8 mm** under ADuM5211 (x = 37,6–42,4 mm). Den er en keepout på alle lag: ingen spor, vias eller pour. Bredden er sat af afstanden mellem chippens to benrækker, så spalten kan ikke blive bredere. Det er rigeligt til eBUS (24 V, funktionel isolation), men det er **ikke** forstærket isolation.
 - Der er **ingen stitching-kapacitans** over barrieren (planerne overlapper ikke). Tilføj en 1–2 nF Y-kondensator, hvis EMI-test kræver det.
 - ESP32-C6-MINI-1 sidder i øverste venstre hjørne med **antennedelen ud over printkanten** (intet kobber under antennen). USB-C sidder på venstre kant, eBUS-klemmen på højre kant med diodebroen lige ved.
@@ -176,7 +194,7 @@ Den fulde, maskingenererede stykliste ligger i `kicad/ebus-c6-iso-bom.csv`.
 ## 7. Firmware
 
 - Udgangspunkt: **esp-ebus-firmware** (GPL-3.0, ESP-IDF/PlatformIO). Den understøtter i dag kun ESP32-C3.
-- Port til C6: nyt PlatformIO-env `esp32-c6`, ben-mapping (UART1 RX = GPIO21, TX = GPIO20), **TX-inversion** (`UART_SIGNAL_TXD_INV`), tjek af timing og interrupts i arbitreringskoden.
+- Port til C6: nyt PlatformIO-env `esp32-c6`, ben-mapping (UART1 RX = GPIO21, TX = GPIO20), **TX-inversion** (`UART_SIGNAL_TXD_INV`), RGB-status-LED på GPIO18 (WS2812B-protokol via RMT, fx `led_strip`), tjek af timing og interrupts i arbitreringskoden.
 - Brug med ebusd: `-d ens:<ip>:9999` (enhanced) eller `-d <ip>:9999` (raw), alt efter hvad firmwaren tilbyder.
 - John30's ebusd-esp32-firmware bruges **ikke**. Den er lukket og bundet til hans print.
 

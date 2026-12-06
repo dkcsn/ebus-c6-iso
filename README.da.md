@@ -10,7 +10,7 @@ Designet er nyt og lavet, fordi populære adaptere som Shield C6 er udgået. Hel
 
 *English: [README.md](README.md)*
 
-> **Status: v0.3, ikke testet.** Designet består KiCads ERC og DRC og er tjekket mod databladene og eBUS-specifikationen, men der er ikke bygget noget print endnu. Byg det på eget ansvar, og følg [testplanen](docs/design.da.md#8-åbne-punkter).
+> **Status: v0.4, ikke testet.** Designet består KiCads ERC og DRC og er tjekket mod databladene og eBUS-specifikationen, men der er ikke bygget noget print endnu. Byg det på eget ansvar, og følg [testplanen](docs/design.da.md#8-åbne-punkter).
 
 ---
 
@@ -23,7 +23,8 @@ Designet er nyt og lavet, fordi populære adaptere som Shield C6 er udgået. Hel
 - **Polaritetsfri** busklemme (diodebro) med **TVS-overspændingsbeskyttelse**.
 - **Fail-safe TX**: Hvis ESP-siden genstarter eller mister strømmen, går isolatorens udgange lave, og bussen slippes. Adapteren kan aldrig holde bussen nede.
 - **Billig at lave**: 2-lags print på 76 × 34 mm med JLCPCB/PCBWay-standardregler. Alle dele er almindelige.
-- **3D-printbar kasse** med **magneter**, så den kan sidde på kedlens stålplade.
+- **Status-LED'er**: én **RGB-LED** (WS2812B-2020), som firmwaren styrer og som viser WiFi, ebusd og bus. Dertil **RX- og TX-aktivitets-LED'er**, der styres direkte af bussignalerne, så de virker også uden firmware.
+- **3D-printbar kasse** med **magneter**, så den kan sidde på kedlens stålplade. Den har lysledere til de tre LED'er.
 
 ## Sådan virker den
 
@@ -32,6 +33,24 @@ Designet er nyt og lavet, fordi populære adaptere som Shield C6 er udgået. Hel
 - **Strøm:** altid fra **USB-C (5 V, ≥ 0,5 A)**. Selve eBUS bruges kun som signal.
 
 Fuld kredsløbsbeskrivelse, beregninger, strømbudget og stykliste: **[docs/design.da.md](docs/design.da.md)**.
+
+## Status-LED'er
+
+| LED | Styres af | Viser |
+|---|---|---|
+| **RGB** (D11, WS2812B-2020) | Firmware: GPIO18 → 74AHCT1G125-niveauskifter → LED på 5 V | WiFi-, ebusd- og bustilstand som farver (se nedenfor). Kan dæmpes |
+| **RX** grøn (D12) | Hardware: lyser når EBUS_RX er lav | **Konstant** = ingen busspænding, **flimrer** = bussen lever (kedlen sender SYN-tegn hele tiden), **slukket** = bussen holdes høj |
+| **TX** orange (D13) | Hardware: lyser når EBUS_TX er høj | Blinker når adapteren sender |
+
+| Farve (forslag) | Betydning |
+|---|---|
+| Blå, blinker | Starter / forbinder til WiFi |
+| Blå, konstant | WiFi ok, ingen ebusd-klient |
+| Grøn, konstant | ebusd forbundet, bussen ok |
+| Grøn, kort blink | Telegram sendt eller modtaget |
+| Gul | Ingen busspænding eller fejl på bussen |
+| Rød | Fejl (ingen WiFi efter timeout, arbitreringsfejl) |
+| Lilla | OTA-opdatering i gang |
 
 ## Diagram
 
@@ -66,7 +85,7 @@ Sæt USB-C i, og brug `esptool.py`, PlatformIO eller ESPHome. Chippen går selv 
 
 ## Firmware
 
-Repoet indeholder kun hardware. Brug [esp-ebus-firmware](https://github.com/esp-ebus/esp-ebus-firmware) (GPL-3.0) porteret til C6. Den skal have UART1 RX = GPIO21, TX = GPIO20, TX inverteret (`UART_SIGNAL_TXD_INV`) og LED på GPIO18. Kør derefter ebusd med `ebusd -d ens:<ip>:9999`.
+Repoet indeholder kun hardware. Brug [esp-ebus-firmware](https://github.com/esp-ebus/esp-ebus-firmware) (GPL-3.0) porteret til C6. Den skal have UART1 RX = GPIO21, TX = GPIO20, TX inverteret (`UART_SIGNAL_TXD_INV`) og RGB-LED (WS2812B-protokol) på GPIO18, fx med ESP-IDF `led_strip` eller ESPHome `esp32_rmt_led_strip`. RX/TX-LED'erne kræver ingen kode. Kør derefter ebusd med `ebusd -d ens:<ip>:9999`.
 
 ## Kasse
 

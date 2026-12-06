@@ -36,8 +36,14 @@ PLACE = {
     'C5': (6.6, 15.0, 0),
     'R13': (13.4, 12.8, 0),
     'R14': (13.4, 14.8, 0),
-    'R15': (17.4, 12.8, 0),
-    'D11': (17.4, 14.8, 0),
+    'U5': (19.4, 11.8, 0),      # 74AHCT1G125 level shifter for the RGB LED
+    'C14': (22.3, 11.8, 90),
+    'D11': (19.0, 15.0, 0),     # WS2812B-2020 RGB status LED (under the lid window)
+    'C15': (19.0, 17.4, 0),
+    'R15': (25.2, 12.8, 0),
+    'D12': (25.2, 15.0, 0),     # RX activity LED
+    'R18': (28.4, 12.8, 0),
+    'D13': (28.4, 15.0, 0),     # TX activity LED
     'SW1': (30.6, 23.6, 0),
     'SW2': (30.6, 30.4, 0),
     'C13': (31.6, 10.6, 90),
@@ -160,7 +166,7 @@ def build():
         zone('+3V3_ISO', pcbnew.In2_Cu, BAR_X1, W)
 
     # text
-    t = pcbnew.PCB_TEXT(b); t.SetText('eBUS-C6-ISO v0.3' if COPPER == 2 else 'eBUS-C6-ISO v0.2'); t.SetLayer(pcbnew.F_SilkS)
+    t = pcbnew.PCB_TEXT(b); t.SetText('eBUS-C6-ISO v0.4' if COPPER == 2 else 'eBUS-C6-ISO v0.2'); t.SetLayer(pcbnew.F_SilkS)
     t.SetPosition(P(19.0, 19.6)); t.SetTextSize(pcbnew.VECTOR2I(mm(1.0), mm(1.0))); t.SetTextThickness(mm(0.15)); b.Add(t)
     for txt, x in (('USB / GND', 20), ('eBUS / ISO', 55)):
         t = pcbnew.PCB_TEXT(b); t.SetText(txt); t.SetLayer(pcbnew.B_SilkS); t.SetMirrored(True)

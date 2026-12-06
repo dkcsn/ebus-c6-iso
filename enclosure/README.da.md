@@ -3,6 +3,7 @@
 | Fil | Indhold |
 |---|---|
 | `ebus-c6-iso-base.stl` | Bund med 4 magnetlommer, USB-C-hul (venstre ende) og slids til eBUS-ledningerne (højre ende) |
+| `ebus-c6-iso-lightpipes.stl` | 3 lysledere til RGB-, RX- og TX-LED'erne (print i klar/transparent PETG) |
 | `ebus-c6-iso-lid.stl` | Låg, allerede vendt med toppen nedad til print |
 | `ebus-c6-iso-case.scad` | Parametrisk OpenSCAD-kilde. Ret mål øverst i filen og eksportér igen |
 
@@ -17,7 +18,8 @@ Udvendige mål ca. **81 × 44 × 24 mm**. Den ene langside har 6 mm ekstra plads
 2. Læg printet i bunden. Det hviler på en kant og 6 støttepinde. Printet har ingen monteringshuller, så låget holder det fast med 6 pressepinde, der rammer steder uden komponenter. Et af stederne er isolationsspalten.
 3. Tryk låget på. Det holder med en indvendig læbe og 4 små klik-knopper. Brug hakket på langsiden til at lirke det af igen.
 4. eBUS-ledningerne går ind gennem slidsen i højre ende. Klemmeskruerne spændes med en lille skruetrækker gennem de to huller i låget. Polariteten er ligegyldig.
-5. RST og BOOT trykkes med en papirclips gennem de små huller. Status-LED'en kan ses gennem hullet ved "LED".
+5. RST og BOOT trykkes med en papirclips gennem de små huller.
+6. **LED'er:** sæt de tre lysledere i hullerne ved RGB, RX og TX indefra, før låget lukkes. Kraven under lågets loft holder dem, og den nederste ende sidder lige over hver LED. Uden lysledere kan LED'erne stadig ses direkte gennem hullerne.
 
 ## Placering på fyret
 - Tjek med en magnet, at pladen er af stål. Nogle fronter er af plast eller aluminium. Så brug dobbeltklæbende tape eller strips i stedet.

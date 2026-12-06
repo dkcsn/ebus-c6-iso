@@ -1,6 +1,6 @@
 # eBUS-C6-ISO – hardware design
 
-Version **v0.3** (2026-12). The circuit was checked against the ADuM5211 data sheet (Rev. B), the ESP32-C6-MINI-1 data sheet (v1.5) and the eBUS specification V1.3.1. KiCad ERC and DRC pass with 0 errors. **No board has been built or tested yet.**
+Version **v0.4** (2026-12). The circuit was checked against the ADuM5211 data sheet (Rev. B), the ESP32-C6-MINI-1 data sheet (v1.5) and the eBUS specification V1.3.1. KiCad ERC and DRC pass with 0 errors. **No board has been built or tested yet.**
 
 *Dansk version: [design.da.md](design.da.md)*
 
@@ -50,7 +50,7 @@ A lower-dropout LDO (AP2112K-3.3, ME6211) is a drop-in alternative.
 | eBUS TX (UART1 TX) | **GPIO20** (26) | To ADuM5211 VIB (pin 4). **UART TX is inverted in firmware** so that idle = low. **10 kΩ pull-down (R14)** keeps it low during boot |
 | BOOT button | GPIO9 (23) | To GND, strapping pin |
 | RESET | EN (8) | 10 kΩ to 3V3, 1 µF to GND, button to GND |
-| Status LED | GPIO18 (24) | LED + 1 kΩ |
+| RGB status LED | GPIO18 (24) | Via 74AHCT1G125 to a WS2812B-2020 (see 3.7) |
 
 Strapping pins (GPIO4, 5, 8, 9, 15) and the UART0 pins (GPIO16/17) are not used for the bus, so the boot log can never reach the eBUS. GPIO20/21 sit on the module's right-hand edge, facing the isolator, which keeps the traces short. The 5 V supply must deliver ≥ 0.5 A (382 mA peak while transmitting on WiFi).
 
@@ -121,6 +121,19 @@ Z1 8.2 V / 1.5 W (1SMA5923B): cathode → BUS+
 - The current is limited by the boiler's bus supply (50–100 mA). Z1 dissipates at most ≈ 0.8 W during a bit and far less on average.
 - RX sees its own echo, which eBUS arbitration requires.
 
+### 3.7 Status LEDs (USB side)
+
+```
+GPIO18 ── U5 74AHCT1G125 (VCC = VBUS, OE = GND) ── D11 WS2812B-2020 DIN      VDD = VBUS, 100 nF (C14, C15)
++3V3 ── D12 green LED ── R15 1k ── EBUS_RX        (lights while RX is low)
+EBUS_TX ── R18 1k ── D13 orange LED ── GND        (lights while TX is high = transmitting)
+```
+
+- The WS2812B needs a data HIGH of 0.7 × VDD (3.5 V at 5 V), which the ESP's 3.3 V output does not reliably reach. The 74AHCT1G125 runs on 5 V and has TTL inputs (VIH 2.0 V), so it shifts 3.3 V up to 5 V cleanly.
+- RGB current: ≈ 1 mA quiescent, up to ≈ 36 mA at full white. Dim it to 5–10 % in firmware.
+- The RX/TX LEDs load the isolator output and the ESP pin with ≈ 1.3 mA. That is far below what they can drive, and it does not change the bus side or the Class 0 load.
+- RX LED: **steady** = no bus voltage (bus not connected or shorted), **flickering** = bus alive, **off** = bus held high without SYN (unusual).
+
 ## 4. Power budget
 
 | Side | Load | Current |
@@ -129,6 +142,7 @@ Z1 8.2 V / 1.5 W (1SMA5923B): cathode → BUS+
 | From the eBUS | Divider + leakage | **≈ 0.1 mA, I_Δ ≈ 0.05 mA (Class 0)** |
 | USB 5 V | ESP32-C6 average / peak | ≈ 80 / 382 mA |
 | | ADuM5211 VDDP | ≈ 15 mA |
+| | RGB LED (dimmed / full white) + RX/TX LEDs | ≈ 3 / 40 mA |
 | | **Recommended supply** | **≥ 2.5 W (5 V / 0.5 A)** |
 
 ## 5. Bill of materials
@@ -149,15 +163,18 @@ Z1 8.2 V / 1.5 W (1SMA5923B): cathode → BUS+
 | 1 | USB-C receptacle, 16-pin (GCT USB4105) | SMD/THT | J2 |
 | 1 | Screw terminal, 2-pole, 5.08 mm | THT | J1 |
 | 2 | Tactile switch TL3342 (BOOT, RESET) | SMD | SW1, SW2 |
-| 1 | LED 0603 | 0603 | D11 |
-| – | R: 220k, 22k, 18k, 16.9k (1 %), 10k ×7, 2.2k, 1k, 1M, 5.1k ×2 | 0603 | |
-| – | C: 470 pF, 100 nF ×6, 1 µF, 10 µF ×4, 22 µF | 0603/0805 | |
+| 1 | WS2812B-2020 RGB LED | 2 × 2 mm | D11 |
+| 1 | 74AHCT1G125 | SOT-23-5 | U5 |
+| 1 | LED 0603 green (RX) | 0603 | D12 |
+| 1 | LED 0603 orange (TX) | 0603 | D13 |
+| – | R: 220k, 22k, 18k, 16.9k (1 %), 10k ×7, 2.2k, 1k ×2, 1M, 5.1k ×2 | 0603 | |
+| – | C: 470 pF, 100 nF ×8, 1 µF, 10 µF ×4, 22 µF | 0603/0805 | |
 
 The machine-generated BOM is [`kicad/ebus-c6-iso-bom.csv`](../kicad/ebus-c6-iso-bom.csv).
 
 ## 6. PCB
 
-- **76 × 34 mm, 2 layers (v0.3)**: signals on both layers, with GND and GND_ISO pours on top and bottom. +3V3 and +3V3_ISO are routed as wider traces. Traces are 0.2 mm (0.3–0.5 mm on power and the bus side), vias 0.5/0.25 mm, clearance 0.15 mm. These are standard JLCPCB/PCBWay rules.
+- **76 × 34 mm, 2 layers**: signals on both layers, with GND and GND_ISO pours on top and bottom. +3V3 and +3V3_ISO are routed as wider traces. Traces are 0.2 mm (0.3–0.5 mm on power and the bus side), vias 0.5/0.25 mm, clearance 0.15 mm. These are standard JLCPCB/PCBWay rules.
 - **Isolation gap: 4.8 mm** under the ADuM5211 (x = 37.6–42.4 mm), with no copper on any layer. The width is set by the distance between the package's two pin rows. It is more than enough for functional isolation on a 24 V bus, but it is **not** reinforced isolation.
 - There is no stitching capacitor across the barrier. Add a 1–2 nF Y-capacitor if EMC testing requires it.
 - The ESP module's **antenna overhangs the board edge** by 5.45 mm, with no copper under it. USB-C is on the left edge. The eBUS terminal is on the right edge, with the TVS and the bridge next to it.
@@ -166,7 +183,7 @@ The machine-generated BOM is [`kicad/ebus-c6-iso-bom.csv`](../kicad/ebus-c6-iso-
 ## 7. Firmware
 
 - Starting point: **esp-ebus-firmware** (GPL-3.0, ESP-IDF/PlatformIO), which currently targets the ESP32-C3.
-- The port needs: a PlatformIO env `esp32-c6`, the pin mapping UART1 RX = GPIO21 and TX = GPIO20, **TX inversion** (`UART_SIGNAL_TXD_INV`), a status LED on GPIO18, and a check of the arbitration timing.
+- The port needs: a PlatformIO env `esp32-c6`, the pin mapping UART1 RX = GPIO21 and TX = GPIO20, **TX inversion** (`UART_SIGNAL_TXD_INV`), the RGB status LED on GPIO18 (WS2812B protocol via RMT, e.g. `led_strip`), and a check of the arbitration timing.
 - Use with ebusd: `-d ens:<ip>:9999` (enhanced protocol) or `-d <ip>:9999` (raw), depending on the firmware.
 
 ## 8. Open points / test plan

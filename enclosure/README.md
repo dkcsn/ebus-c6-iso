@@ -6,6 +6,7 @@
 |---|---|
 | `ebus-c6-iso-base.stl` | Base with 4 magnet pockets, a USB-C opening (left end) and a slot for the eBUS wires (right end) |
 | `ebus-c6-iso-lid.stl` | Lid, already flipped top-down for printing |
+| `ebus-c6-iso-lightpipes.stl` | 3 light pipes for the RGB, RX and TX LEDs (print in clear/transparent PETG) |
 | `ebus-c6-iso-case.scad` | Parametric OpenSCAD source. Edit the parameters at the top and export again |
 
 Outside dimensions are about **81 × 44 × 24 mm**. One long side has 6 mm extra room for the ESP antenna, which overhangs the PCB edge next to the ESP module (the corner above the USB-C end).
@@ -22,7 +23,8 @@ Outside dimensions are about **81 × 44 × 24 mm**. One long side has 6 mm extra
 2. Drop the PCB into the base. It rests on a ledge and 6 support pins. The PCB has no mounting holes, so 6 pins in the lid press it down on component-free spots.
 3. Press the lid on. An inner lip with 4 small snap bumps holds it. Use the notch on the long side to pry it open.
 4. Feed the eBUS wires through the slot in the right end. Tighten the terminal screws through the two holes in the lid. Polarity does not matter.
-5. Press RST and BOOT with a paper clip. The status LED shows through the hole marked "LED".
+5. Press RST and BOOT with a paper clip.
+6. **LEDs:** push the three light pipes into the RGB, RX and TX windows from inside the lid before you close it. The collar under the lid ceiling holds them, and the lower end sits just above each LED. Without light pipes the LEDs are still visible straight through the holes.
 
 ## Mounting on the boiler
 - Check with a magnet that the casing is steel. Some fronts are plastic or aluminium; use double-sided tape or cable ties there.

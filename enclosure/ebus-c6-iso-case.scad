@@ -1,9 +1,9 @@
-// eBUS-C6-ISO v0.2 – kasse med magneter til fyrets metalplade
+// eBUS-C6-ISO v0.4 – kasse med magneter til fyrets metalplade
 // OpenSCAD. Vælg del med -D 'part="base"' / "lid" / "assembly".
 // Alle mål i mm. Printkoordinater (x højre, y ned, origo øverst til venstre
 // som i KiCad) omregnes med Y(y) = 34 - y, så modellen ses fra komponentsiden.
 
-part = "assembly";          // "base", "lid", "assembly"
+part = "assembly";          // "base", "lid", "lightpipes", "assembly"
 
 // ---------- parametre --------------------------------------------------------
 pcb_w = 76;  pcb_h = 34;  pcb_t = 1.6;
@@ -41,7 +41,8 @@ usb_y = 24.0;  usb_z = pcb_z0 + 2.78;  usb_w = 13.4;  usb_hh = 7.6;     // USB-C
 j1_y0 = 1.0;   j1_y1 = 12.6;                    // klemmens bredde (y)
 j1_z0 = pcb_z1 + 0.8;  j1_z1 = pcb_z1 + 10.0;   // indføringshuller
 j1_screws = [[70.8, 3.92], [70.8, 9.0]];
-led = [17.4, 14.8];
+// status-LED'er (v0.4): [x, y, huldiameter, lyslederdiameter, tekst]
+leds = [[19.0, 15.0, 3.4, 3.0, "RGB"], [25.2, 15.0, 2.4, 2.0, "RX"], [28.4, 15.0, 2.4, 2.0, "TX"]];
 btn_boot = [30.6, 23.6];  btn_rst = [30.6, 30.4];
 // pressere/støtter: steder uden komponenter (isolationsspalten er god)
 press = [[40, 3], [40, 31], [20, 2], [58, 2], [4, 32], [74, 32]];
@@ -69,7 +70,7 @@ module usb_hole_rounded() {
 
 module lid_holes() {
     for (s = j1_screws) translate([s[0], Y(s[1]), top_in - 1]) cylinder(d = 4.4, h = lid_t + 2);   // skruetrækker
-    translate([led[0], Y(led[1]), top_in - 1]) cylinder(d = 2.6, h = lid_t + 2);                   // status-LED
+    for (l = leds) translate([l[0], Y(l[1]), top_in - 1]) cylinder(d = l[2], h = lid_t + 2);       // LED-vinduer
     for (b = [btn_boot, btn_rst]) translate([b[0], Y(b[1]), top_in - 1]) cylinder(d = 2.2, h = lid_t + 2); // papirclips
 }
 
@@ -79,7 +80,8 @@ module lid_text() {
         translate([42, Y(-2.4)]) text("eBUS-C6-ISO", size = 4.2, halign = "center", valign = "center", font = "Liberation Sans:style=Bold");
         translate([btn_boot[0] + 3, Y(btn_boot[1])]) text("BOOT", size = 2.4, valign = "center", font = "Liberation Sans:style=Bold");
         translate([btn_rst[0] + 3, Y(btn_rst[1])])  text("RST", size = 2.4, valign = "center", font = "Liberation Sans:style=Bold");
-        translate([led[0] + 2.4, Y(led[1])])        text("LED", size = 2.4, valign = "center", font = "Liberation Sans:style=Bold");
+        for (i = [0 : len(leds) - 1]) let(l = leds[i])        // TX-teksten over hullet, de andre under
+            translate([l[0], Y(l[1] + (i == 2 ? -2.9 : 2.9))]) text(l[4], size = 1.8, halign = "center", valign = "center", font = "Liberation Sans:style=Bold");
         translate([64.5, Y(6.5)]) text("eBUS", size = 2.4, halign = "right", valign = "center", font = "Liberation Sans:style=Bold");
         translate([40, Y(17)]) text("ISO", size = 2.4, halign = "center", valign = "center", font = "Liberation Sans:style=Bold");
     }
@@ -144,6 +146,15 @@ module lid() {
     }
 }
 
+// lysledere: print i klar/transparent PETG, sættes i låget indefra før det lukkes.
+// Kraven under lågets loft holder dem på plads, og bunden hviler lige over LED'en.
+module lightpipe(d) {
+    h = top_out - (pcb_z1 + 1.0);
+    cylinder(d = d, h = h);
+    translate([0, 0, h - lid_t - 1.0]) cylinder(d = d + 1.0, h = 1.0);
+}
+module lightpipes() { for (i = [0 : len(leds) - 1]) translate([i * 8, 0, 0]) lightpipe(leds[i][3]); }
+
 // hakker i bundens væg til klik-knopperne
 module snap_grooves() {
     for (x = [15, 61]) for (side = [0, 1])
@@ -161,6 +172,7 @@ module pcb_dummy() {
 
 if (part == "base") difference() { base(); snap_grooves(); }
 else if (part == "lid") translate([0, 0, top_out]) mirror([0, 0, 1]) lid();     // printes med toppen nedad
+else if (part == "lightpipes") lightpipes();
 else if (part == "assembly") {
     difference() { base(); snap_grooves(); }
     pcb_dummy();
