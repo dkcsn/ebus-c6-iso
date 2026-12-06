@@ -1,0 +1,19 @@
+# KiCad
+*.kicad_prl
+*-backups/
+*.lck
+_autosave-*
+fp-info-cache
+*.bak
+\#auto_saved_files\#
+# OpenSCAD / OS
+*.stl.tmp
+.DS_Store
+# Python
+__pycache__/
+*.pyc
+# local working files (not part of the published design)
+kicad/4-lag/
+enclosure/assembly.png
+enclosure/views.png
+tools/pins.py
